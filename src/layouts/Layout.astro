@@ -1,0 +1,13 @@
+---
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-700.css';
+import '../styles/global.css';
+import '../styles/atelier.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title = 'Desert Expert Co. | Workforce & Contracting Solutions in Saudi Arabia', description = 'Integrated workforce, construction, technical maintenance and facility support solutions tailored to businesses across Saudi Arabia.', legal = false } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="theme-color" content="#06265B" /><title>{title}</title><meta name="description" content={description} /><link rel="icon" type="image/png" href="/favicon.png" />{canonical && <link rel="canonical" href={canonical} />}<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content={new URL('/assets/hero.webp',Astro.site ?? Astro.url.origin).href} />{canonical && <meta property="og:url" content={canonical} />}<meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Desert Expert Con. Co.',telephone:'+966507110832',email:'Rasel@desert-expert.com',areaServed:{'@type':'Country',name:'Saudi Arabia'},...(Astro.site ? {url:Astro.site.href,logo:new URL('/assets/logo.webp',Astro.site).href} : {})})} /></head><body class:list={[{ 'legal-page': legal }]}><a class="skip-link" href="#main">Skip to content</a><Header /><main id="main"><slot /></main><Footer /><script>import '../scripts/main';</script></body></html>

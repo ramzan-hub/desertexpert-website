@@ -1,0 +1,9 @@
+---
+const links = ['Home','About','Services','Industries','Projects','Contact'];
+---
+<header id="site-header">
+ <a class="brand" href="/#home" aria-label="Desert Expert home"><img class="brand-day" src="/assets/brand-day.webp" width="240" height="108" alt="DECC — Desert Expert Con. Co." /><img class="brand-night" src="/assets/brand-night.webp" width="240" height="108" alt="" /></a>
+ <nav id="main-nav" aria-label="Main navigation">{links.map(link => <a href={`/#${link.toLowerCase()}`}>{link}</a>)}</nav>
+ <a class="header-cta" href="/#contact">Get in touch <span aria-hidden="true">↗</span></a>
+ <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+</header>
