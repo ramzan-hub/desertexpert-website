@@ -34,6 +34,18 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const serviceItems = document.querySelectorAll<HTMLDetailsElement>('.service-item');
 const activeEffects = new WeakMap<HTMLDetailsElement, Animation>();
 let selected = Array.from(serviceItems).find(item => item.open);
+let serviceImageAnimation: Animation | undefined;
+const serviceImageCache = new Map<string, HTMLImageElement>();
+const preloadServiceImage = (src: string) => {
+ if (serviceImageCache.has(src)) return Promise.resolve(serviceImageCache.get(src)!);
+ const preload = new Image();
+ preload.decoding = 'async';
+ preload.src = src;
+ const ready = preload.decode?.().catch(() => undefined) ?? Promise.resolve();
+ serviceImageCache.set(src, preload);
+ return ready.then(() => preload);
+};
+serviceItems.forEach(item => { if (item.dataset.image) void preloadServiceImage('/assets/' + item.dataset.image); });
 function unfold(item: HTMLDetailsElement, opening: boolean) {
  const summary = item.querySelector('summary')!;
  const panel = item.querySelector<HTMLElement>('.service-description')!;
@@ -57,8 +69,17 @@ serviceItems.forEach(item => item.querySelector('summary')!.addEventListener('cl
  unfold(item,true);
  const image=document.querySelector<HTMLImageElement>('#service-image');
  if(image && item.dataset.image) {
-  image.src='/assets/'+item.dataset.image; image.alt=item.dataset.alt || '';
-  if(!reducedMotion.matches) image.animate([{clipPath:'inset(0 0 0 85%)'},{clipPath:'inset(0)'}],{duration:500,easing:'ease-out'});
+  const nextSrc='/assets/'+item.dataset.image;
+  serviceImageAnimation?.cancel();
+  const showImage = () => {
+   image.src=nextSrc; image.alt=item.dataset.alt || ''; image.decoding='async';
+   if(!reducedMotion.matches) serviceImageAnimation=image.animate([
+    {opacity:.35,transform:'scale(1.035)',clipPath:'inset(0 0 0 12%)'},
+    {opacity:1,transform:'scale(1)',clipPath:'inset(0)'}
+   ],{duration:420,easing:'cubic-bezier(.22,.8,.2,1)',fill:'both'});
+  };
+  const cached=serviceImageCache.get(nextSrc);
+  if(cached?.complete) showImage(); else void preloadServiceImage(nextSrc).then(showImage);
  }
  const caption=document.querySelector('#service-caption');
  if(caption) caption.textContent=item.querySelector('h3')?.textContent || '';
