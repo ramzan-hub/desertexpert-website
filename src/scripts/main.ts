@@ -57,7 +57,7 @@ serviceItems.forEach(item => item.querySelector('summary')!.addEventListener('cl
  unfold(item,true);
  const image=document.querySelector<HTMLImageElement>('#service-image');
  if(image && item.dataset.image) {
-  image.src='/assets/'+item.dataset.image+'.webp'; image.alt=item.dataset.alt || '';
+  image.src='/assets/'+item.dataset.image; image.alt=item.dataset.alt || '';
   if(!reducedMotion.matches) image.animate([{clipPath:'inset(0 0 0 85%)'},{clipPath:'inset(0)'}],{duration:500,easing:'ease-out'});
  }
  const caption=document.querySelector('#service-caption');

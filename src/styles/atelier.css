@@ -24,5 +24,7 @@
 /* Motion is controlled by the shared scroll clock in scroll-motion.ts. */
 .reveal,.motion-enabled .reveal:not(.is-visible){clip-path:none;opacity:1;translate:none;transition:none}
 .about-image,.project-image,.industry-photo,.quality-image,.profile-book,.service-visual{overflow:hidden}
+.quality-image{position:relative;min-width:0;isolation:isolate}
+.quality-image img{display:block;width:100%;max-width:100%;height:100%;min-width:0;object-fit:cover;object-position:center center}
 .about-image img,.project-image img,.industry-photo img,.quality-image img{transform-origin:center;will-change:transform}
 @media(prefers-reduced-motion:reduce){[data-scroll-motion]{animation:none!important;transform:none!important;translate:none!important;clip-path:none!important}}
