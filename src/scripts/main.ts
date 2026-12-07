@@ -125,7 +125,7 @@ form?.addEventListener('submit', async e => {
  } catch (error) {
   const message=error instanceof DOMException && error.name==='AbortError' ? 'The connection timed out. Delivery could not be confirmed. Please contact our team before resubmitting.' : error instanceof TypeError ? 'Unable to confirm delivery. Please check your connection or contact our team directly.' : error instanceof Error ? error.message : 'Unable to send your enquiry. Please contact our team directly.';
   showStatus(message,'error');
- } finally {clearTimeout(timeout);inFlight=false;button.disabled=false;button.innerHTML='Send enquiry <span aria-hidden="true">↗</span>';form.removeAttribute('aria-busy');}
+ } finally {clearTimeout(timeout);inFlight=false;button.disabled=false;button.textContent='Send enquiry';form.removeAttribute('aria-busy');}
 });
 
 import './scroll-motion';
