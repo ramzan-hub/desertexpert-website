@@ -6,6 +6,10 @@
 .brand:hover img,.brand:focus-visible img{transform:scale(1.045)}
 .hero-grid{display:none}
 .hero h1{font-weight:400;line-height:1;letter-spacing:-.066em}
+.hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:.025em}
+.hero h1 .hero-line{display:block;font-size:1em;line-height:1.02}
+.hero h1 .hero-line-small{font-size:.7em;line-height:1.08;letter-spacing:-.05em}
+.hero h1 em{display:inline-block;padding-inline-end:.08em;line-height:1.08;white-space:nowrap;text-rendering:geometricPrecision}
 .hero h1 em,.download-grid h2 em,.about-copy h2 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;letter-spacing:-.056em}
 .section-heading{border-top:1px solid currentColor;padding-top:14px}
 .eyebrow,.service-number,.hero-foot,.industry-number,.project-index,.step,.section-meta{font-family:ui-monospace,Menlo,monospace}

@@ -27,7 +27,7 @@ function rebuild() {
   tracks = [];
   if (preference.matches) return;
   const selector = [
-    'main h1','main h2','main h3','main p','main blockquote',
+    'main h2','main h3','main p','main blockquote',
     'main .eyebrow','main .section-meta','main .image-caption',
     'main .service-number','main .service-detail','main .industry-number',
     'main .step','main .project-index','main .download-meta',
