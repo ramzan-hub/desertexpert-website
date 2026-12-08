@@ -36,12 +36,12 @@ function rebuild() {
     'main .form-grid label','main .consent','main .form-bottom',
     'main .contact-details>a','main .hero-kicker','main .hero-foot',
     'main .about-image','main .service-visual','main .industry-photo',
-    'main .project-image','main .profile-book','main .quality-image img',
+    'main .project-image','main .profile-book','main .quality-image img','main .workforce-image','main .why-image',
     'footer .footer-top>div','footer .footer-bottom'
   ].join(',');
   document.querySelectorAll<HTMLElement>(selector).forEach((element,index) => {
     if (!element.getClientRects().length) return;
-    const image = element.matches('.about-image,.service-visual,.industry-photo,.project-image,.profile-book,.quality-image img');
+    const image = element.matches('.about-image,.service-visual,.industry-photo,.project-image,.profile-book,.quality-image img,.workforce-image,.why-image');
     const heading = element.matches('h1,h2,h3,blockquote');
     const label = element.matches('.eyebrow,.section-meta,.service-number,.step,.industry-number,.project-index');
     const offset = index % 2 === 0 ? -26 : 26;
