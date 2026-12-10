@@ -62,7 +62,7 @@
 .project-jubail .project-pair .project-image:first-child{width:58%;align-self:start}
 .project-jubail .project-pair .project-image:first-child img{height:230px}
 @media(max-width:600px){.project-pair,.project-featured .project-pair{grid-template-columns:1fr 1fr;gap:8px}.project-pair .project-image:first-child img,.project-featured .project-pair .project-image:first-child img{height:300px}.project-pair .project-image-secondary img,.project-featured .project-pair .project-image-secondary img{height:220px}}
-.director-message{background:#f7f6f2}
+.director-message{background:var(--bone,#e8e6e0)}
 .director-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:9%;align-items:start}
 .director-image{position:sticky;top:120px;margin:0;overflow:hidden;background:#e8e6e0}
 .director-image img{display:block;width:100%;height:auto;transition:transform .8s}
